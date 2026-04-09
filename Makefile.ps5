@@ -35,6 +35,9 @@ SRCS   += src/ps5/sys.c src/ps5/pt.c src/ps5/elfldr.c src/ps5/hbldr.c
 SRCS   += src/ps5/notify.c src/ps5/http.c
 
 CFLAGS := -g -O0 -Wall -Werror -Isrc -DVERSION_TAG=\"$(VERSION_TAG)\"
+CFLAGS += `$(PS5_PAYLOAD_SDK)/bin/prospero-pkg-config libmicrohttpd --cflags`
+CFLAGS += `$(PS5_PAYLOAD_SDK)/bin/prospero-pkg-config microdns --cflags`
+CFLAGS += `$(PS5_PAYLOAD_SDK)/bin/prospero-pkg-config libsmb2 --cflags`
 
 LDADD  := -lkernel_sys -lSceSystemService -lSceUserService -lSceAppInstUtil
 LDADD  += -lSceSsl -lSceHttp
